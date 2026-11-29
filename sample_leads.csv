@@ -1,0 +1,6 @@
+email,first_name,last_name,title,company,website,touchpoints,last_activity_date
+alex.rivera@stripe.com,Alex,Rivera,VP of Engineering,Stripe,https://stripe.com,2,2026-11-15
+jordan.lee@stripe.com,Jordan,Lee,Staff Platform Engineer,Stripe,https://stripe.com,0,
+sam.patel@gmail.com,Sam,Patel,Independent Advisor,,,1,2026-11-10
+dana.cohen@mckinsey.com,Dana,Cohen,Partner,McKinsey & Company,https://mckinsey.com,0,
+no.site@example-nonexistent-domain-12345.test,Chris,Kim,Director of Ops,Mystery Corp,,0,

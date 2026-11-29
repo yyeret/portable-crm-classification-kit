@@ -1,0 +1,42 @@
+# Editable ICP & Persona Classification Config
+# Customize the criteria below to match your target market.
+model: jev-latest
+confidence_threshold: 0.75
+
+questions:
+  company_model:
+    type: choice
+    instructions: >-
+      Use the supplied company name and website description to determine whether
+      this organization builds/operates its own product or service, or primarily
+      sells consulting/agency/staffing services to clients. Select unknown if
+      evidence is insufficient.
+    criteria:
+      operating: Builds, sells, or operates its own product, platform, or non-agency service.
+      consulting: Primarily sells consulting, agency, advisory, staffing, or implementation services.
+      unknown: Business model cannot be established from the supplied context.
+
+  icp_fit:
+    type: choice
+    instructions: >-
+      Assess whether this company is a plausible buyer for our offering based on
+      the supplied description and sector. Select unknown when evidence is thin
+      or missing.
+    criteria:
+      fit: Plausible buyer in our target market and scale.
+      adjacent: Right organization/scale, but relevance is not yet established.
+      peer_or_vendor: Sells competing or similar services rather than buying them.
+      wrong_icp: Clearly outside our target market.
+      unknown: Insufficient evidence to determine fit.
+
+  person_role:
+    type: choice
+    instructions: >-
+      Classify the contact's likely role in a purchase decision using only their
+      resolved job title and company context. Select unknown if title is missing
+      or ambiguous.
+    criteria:
+      buyer: Owns budget or sponsors the purchase decision.
+      influencer: Shapes, recommends, or implements, but does not own budget.
+      other: Role is unrelated to buying or influencing this work.
+      unknown: Title is missing or does not establish likely responsibilities.
