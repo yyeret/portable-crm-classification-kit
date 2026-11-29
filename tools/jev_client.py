@@ -330,6 +330,8 @@ class ClaudeCliClient:
         if proc.returncode != 0:
             raise RuntimeError(f"claude CLI failed (exit {proc.returncode}): {proc.stderr.strip()}")
         payload = json.loads(proc.stdout)
+        if isinstance(payload, list):  # newer CLI emits the full event stream; the verdict is the last "result" event
+            payload = next((e for e in reversed(payload) if isinstance(e, dict) and e.get("type") == "result"), {})
         structured = payload.get("structured_output")
         if isinstance(structured, dict) and isinstance(structured.get("answers"), dict):
             return structured
