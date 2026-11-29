@@ -50,6 +50,19 @@ def company_context(row: dict) -> str:
     return "; ".join(parts)
 
 
+def classify_funnel_bucket(icp_fit: str, person_role: str, engaged: bool) -> str:
+    """Map company ICP fit, person role, and engagement into the final funnel bucket."""
+    if icp_fit in {"fit", "adjacent"}:
+        if person_role == "other":
+            return "Skip (Non-Buyer Role)"
+        if person_role == "unknown":
+            return "Hold (Needs Role)"
+        return "MQL" if engaged else "Pre-MQL"
+    if icp_fit in {"peer_or_vendor", "wrong_icp"}:
+        return "Skip (Non-Buyer)"
+    return "Hold (Needs Evidence)"
+
+
 def has_engagement(row: dict) -> bool:
     try:
         if int(float(row.get("touchpoints") or 0)) > 0:
@@ -186,17 +199,7 @@ def main() -> int:
             person_conf = p_ans.get("confidence", 0.0)
 
         icp_fit = (company_info or {}).get("icp_fit", "unknown")
-        if icp_fit in {"fit", "adjacent"}:
-            if person_role == "other":
-                funnel_bucket = "Skip (Non-Buyer Role)"
-            elif person_role == "unknown":
-                funnel_bucket = "Hold (Needs Role)"
-            else:
-                funnel_bucket = "MQL" if engaged else "Pre-MQL"
-        elif icp_fit in {"peer_or_vendor", "wrong_icp"}:
-            funnel_bucket = "Skip (Non-Buyer)"
-        else:
-            funnel_bucket = "Hold (Needs Evidence)"
+        funnel_bucket = classify_funnel_bucket(icp_fit, person_role, engaged)
 
         if funnel_bucket == "MQL":
             stats["mql"] += 1
