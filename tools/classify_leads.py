@@ -41,6 +41,15 @@ def save_json(path: Path, data) -> None:
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
+CONTEXT_COLUMNS = ("industry", "employees", "company_description", "country", "company_type")
+
+
+def company_context(row: dict) -> str:
+    """Optional CRM columns that give the classifier facts the homepage may not (empty if none supplied)."""
+    parts = [f"{c}: {(row.get(c) or '').strip()}" for c in CONTEXT_COLUMNS if (row.get(c) or "").strip()]
+    return "; ".join(parts)
+
+
 def has_engagement(row: dict) -> bool:
     try:
         if int(float(row.get("touchpoints") or 0)) > 0:
@@ -124,11 +133,15 @@ def main() -> int:
         engaged = has_engagement(row)
         company_info = company_cache.get(domain) if domain else None
 
+        crm_ctx = company_context(row)
         if domain and not company_info:
             desc, source, diag = (None, None, [{"outcome": "offline_skip"}])
             if not args.offline and api_calls < args.max_api_calls:
                 api_calls += 1
                 desc, source, diag = scraper.description_with_fallback(domain_url_candidates(domain))
+            if crm_ctx:  # CRM-held facts (industry, size, description) supplement or replace the homepage snippet
+                desc = f"{desc}\nCRM record: {crm_ctx}" if desc else f"CRM record: {crm_ctx}"
+                source = f"{source}+crm" if source else "crm"
             company_info = {
                 "domain": domain,
                 "name": (row.get("company") or "").strip() or None,
@@ -174,7 +187,12 @@ def main() -> int:
 
         icp_fit = (company_info or {}).get("icp_fit", "unknown")
         if icp_fit in {"fit", "adjacent"}:
-            funnel_bucket = "MQL" if engaged else "Pre-MQL"
+            if person_role == "other":
+                funnel_bucket = "Skip (Non-Buyer Role)"
+            elif person_role == "unknown":
+                funnel_bucket = "Hold (Needs Role)"
+            else:
+                funnel_bucket = "MQL" if engaged else "Pre-MQL"
         elif icp_fit in {"peer_or_vendor", "wrong_icp"}:
             funnel_bucket = "Skip (Non-Buyer)"
         else:

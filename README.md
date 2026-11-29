@@ -53,6 +53,16 @@ python3 tools/classify_leads.py \
 
 ---
 
+## Input columns
+
+Required: `email`. Used when present: `first_name`, `last_name`, `title`, `company`, `website`, `touchpoints`, `last_activity_date`.
+
+Optional CRM context columns, passed to the company classifier next to the homepage snippet (they fill the gap when a homepage is thin or missing): `industry`, `employees`, `company_description`, `country`, `company_type`.
+
+Buckets: a fit or adjacent company becomes `MQL` / `Pre-MQL` only when the contact's role is `buyer` or `influencer`. Role `other` gives `Skip (Non-Buyer Role)`; role `unknown` gives `Hold (Needs Role)`.
+
+---
+
 ## How It Works (3-Tier Funnel)
 
 1. **Tier 1 — Deterministic Scripts & Caching (Zero LLM Cost):**
