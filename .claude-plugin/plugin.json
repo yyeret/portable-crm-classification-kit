@@ -1,0 +1,20 @@
+{
+  "name": "portable-crm-classification",
+  "version": "0.1.0",
+  "description": "CRM-agnostic lead classification pipeline and company qualification skills with bundled deterministic Python triage, Claude Haiku / Jev / Anthropic classifiers, and stratified LLM review.",
+  "author": {
+    "name": "Yuval Yeret",
+    "email": "yuval@yeretagility.com",
+    "url": "https://github.com/yyeret"
+  },
+  "homepage": "https://github.com/yyeret/portable-crm-classification-kit",
+  "repository": "https://github.com/yyeret/portable-crm-classification-kit",
+  "keywords": [
+    "crm",
+    "classification",
+    "enrichment",
+    "icp",
+    "mql",
+    "leads"
+  ]
+}

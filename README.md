@@ -6,6 +6,24 @@ It has **no dependency on any specific CRM** (works with CSV exports from HubSpo
 
 ---
 
+## Install as a Claude Code Plugin
+
+Add this repository as a Claude Code plugin marketplace and install the `portable-crm-classification` plugin (which includes the `classification-pipeline` and `company-qualification` skills plus the bundled `tools/` and `config/`):
+
+In Claude Code:
+```text
+/plugin marketplace add yyeret/portable-crm-classification-kit
+/plugin install portable-crm-classification@portable-crm-classification-kit
+```
+
+Or from your terminal:
+```bash
+claude plugin marketplace add yyeret/portable-crm-classification-kit
+claude plugin install portable-crm-classification@portable-crm-classification-kit
+```
+
+---
+
 ## Prerequisites
 
 1. **Python 3.10+**
