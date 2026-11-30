@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "portable-crm-classification-kit",
+  "owner": {
+    "name": "Yuval Yeret",
+    "email": "yuval@yeretagility.com",
+    "url": "https://github.com/yyeret"
+  },
+  "description": "Portable CRM lead enrichment, ICP qualification, and MQL/SQL classification kit (Scripts -> Bounded Classifier -> LLM Review).",
+  "plugins": [
+    {
+      "name": "portable-crm-classification",
+      "source": "./",
+      "description": "CRM-agnostic lead classification pipeline and company qualification skills with bundled deterministic Python triage, Claude Haiku / Jev / Anthropic classifiers, and stratified LLM review.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Yuval Yeret",
+        "email": "yuval@yeretagility.com",
+        "url": "https://github.com/yyeret"
+      },
+      "category": "Sales & CRM",
+      "keywords": [
+        "crm",
+        "classification",
+        "enrichment",
+        "icp",
+        "mql",
+        "leads"
+      ]
+    }
+  ]
+}

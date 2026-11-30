@@ -1,3 +1,12 @@
+---
+name: company-qualification
+description: >
+  Screen and qualify company domains against ICP criteria before spending on
+  person-level enrichment. Use when evaluating company fit buckets (fit,
+  adjacent, peer_or_vendor, wrong_icp, unknown) or reviewing domain-level
+  classification results from the CRM classification pipeline.
+---
+
 # Company Qualification Skill (Portable)
 
 Screen and qualify company domains against ICP criteria before spending on person-level enrichment.
